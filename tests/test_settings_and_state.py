@@ -7,7 +7,7 @@ from connector.settings import ConnectorSettings
 from connector.state import ConnectorState, EventRecord
 
 REQUIRED = {
-    "HC_INTELLAB_API_URL": "https://kong.example/v1/data-api/abc",
+    "HC_INTELLAB_API_URL": "https://api.example/v1/data-api/abc",
     "HC_INTELLAB_EXPORT_KEY": "secret",
     "MISP_URL": "https://misp.example",
     "MISP_KEY": "misp-secret",
@@ -40,7 +40,7 @@ def test_environment_variables(tmp_path):
 def test_config_file_with_environment_overrides(tmp_path):
     config = tmp_path / "config.yml"
     config.write_text(
-        "hc_intellab:\n  api_url: https://kong.example/v1/data-api/abc\n  export_key: from-file\n"
+        "hc_intellab:\n  api_url: https://api.example/v1/data-api/abc\n  export_key: from-file\n"
         "misp:\n  url: https://misp.example\n  key: k\n  publish: true\n",
         encoding="utf-8",
     )

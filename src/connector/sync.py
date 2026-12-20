@@ -50,6 +50,7 @@ class Sync:
             extra_tags=misp.extra_tags,
             to_ids=misp.to_ids,
             event_info_prefix=misp.event_info_prefix,
+            misp_url=str(misp.url),
         )
 
     def is_full_sync_due(self, state: ConnectorState) -> bool:

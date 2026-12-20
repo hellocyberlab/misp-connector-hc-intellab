@@ -59,14 +59,16 @@ def test_tags_carry_tlp_type_collection_and_attack_galaxies(page):
 
 
 def test_report_has_description_related_entities_and_notes(page):
-    actor = by_info(build_events(page["objects"], EventOptions()))[ACTOR]
+    actor = by_info(build_events(page["objects"], EventOptions(misp_url="https://misp.example/")))[ACTOR]
     content = actor.report.content
+    c2_uuid = event_uuid(next(o["id"] for o in page["objects"] if o.get("name") == "Glass Harbor C2"))
 
     assert "Financially motivated actor" in content
-    assert f"[Glass Harbor C2](/events/view/{event_uuid(next(o['id'] for o in page['objects'] if o.get('name') == 'Glass Harbor C2'))})" in content
+    assert f"- **Glass Harbor C2**: <https://misp.example/events/view/{c2_uuid}>" in content
+    assert "](" not in content, "MISP 3 shows Markdown links as raw text"
     assert "1 more not shared by this Data API" in content
     assert "> The operators deployed HarborLoader via spearphishing." in content
-    assert "Source: [Glass Harbor report](https://blog.example/glass-harbor)" in content
+    assert "Source: Glass Harbor report, <https://blog.example/glass-harbor>" in content
     assert "Techniques: Web Protocols (T1071.001)" in content
 
 
@@ -93,7 +95,7 @@ def test_linked_entity_outside_the_sync_uses_a_known_name(page):
     actor_only = [o for o in page["objects"] if o.get("name") != "Glass Harbor C2"]
     c2_id = next(o["id"] for o in page["objects"] if o.get("name") == "Glass Harbor C2")
     actor = by_info(build_events(actor_only, EventOptions(), known_names={c2_id: "Glass Harbor C2"}))[ACTOR]
-    assert "[Glass Harbor C2]" in actor.report.content
+    assert "**Glass Harbor C2**" in actor.report.content
 
 
 def test_galaxy_tag_without_attack_id_is_a_plain_tag():

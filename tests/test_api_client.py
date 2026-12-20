@@ -33,7 +33,7 @@ class FakeSession(requests.Session):
 
 def client_with(response):
     session = FakeSession(response)
-    return HcIntellabClient("https://kong.example/v1/data-api/abc/", "the-key", session=session), session
+    return HcIntellabClient("https://api.example/v1/data-api/abc/", "the-key", session=session), session
 
 
 def test_reads_a_page_with_the_auth_code_and_sync_parameters(page):
@@ -41,7 +41,7 @@ def test_reads_a_page_with_the_auth_code_and_sync_parameters(page):
     result = client.read_page(limit=50, offset=100, updated_since=datetime(2026, 12, 1, tzinfo=timezone.utc))
 
     url, params, headers = session.sent[0]
-    assert url == "https://kong.example/v1/data-api/abc"
+    assert url == "https://api.example/v1/data-api/abc"
     assert params == {"limit": 50, "offset": 100, "updatedSince": "2026-12-01T00:00:00+00:00"}
     assert headers["X-Export-Key"] == "the-key"
     assert result.pagination.next_offset is None

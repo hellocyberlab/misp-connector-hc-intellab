@@ -4,7 +4,7 @@ connector:
   log_level: info                  # debug, info, warning, error
 
 hc_intellab:
-  api_url: 'https://kong.hellocyberlab.io/v1/data-api/<api-id>'   # Data API URL (format: STIX 2.1)
+  api_url: 'https://api.hellocyberlab.io/v1/data-api/<api-id>'   # Data API URL (format: STIX 2.1)
   export_key: 'ChangeMe'           # the Data API's auth code
   page_size: 100                   # 1 to 500
   full_sync_period: P7D            # how often to check every event again

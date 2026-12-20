@@ -16,7 +16,7 @@ NOW = datetime(2026, 12, 20, 9, 0, tzinfo=timezone.utc)
 
 def settings(**hc) -> ConnectorSettings:
     return ConnectorSettings.model_validate({
-        "hc_intellab": {"api_url": "https://kong.example/v1/data-api/abc", "export_key": "k", "page_size": 3, **hc},
+        "hc_intellab": {"api_url": "https://api.example/v1/data-api/abc", "export_key": "k", "page_size": 3, **hc},
         "misp": {"url": "https://misp.example", "key": "m"},
     })
 
@@ -76,7 +76,7 @@ def test_relationships_across_pages_are_resolved(page):
     sync.run(ConnectorState())
     actor = next(e for e in misp.events.values() if e["info"] == "Glass Harbor Operators")
     assert 'misp-galaxy:mitre-intrusion-set="Wizard Spider - G0102"' in [t["name"] for t in actor["Tag"]]
-    assert "[Glass Harbor C2]" in actor["EventReport"][0]["content"]
+    assert "**Glass Harbor C2**: <https://misp.example/events/view/" in actor["EventReport"][0]["content"]
 
 
 def test_incremental_sync_skips_unchanged_events(page):

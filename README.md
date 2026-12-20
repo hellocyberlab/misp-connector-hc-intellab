@@ -48,7 +48,7 @@ Set environment variables, or put the same options in `config.yml` (see `config.
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `HC_INTELLAB_API_URL` | Yes | | The Data API URL shown in HC IntelLab, e.g. `https://kong.hellocyberlab.io/v1/data-api/<api-id>` |
+| `HC_INTELLAB_API_URL` | Yes | | The Data API URL shown in HC IntelLab, e.g. `https://api.hellocyberlab.io/v1/data-api/<api-id>` |
 | `HC_INTELLAB_EXPORT_KEY` | Yes | | The Data API's auth code |
 | `HC_INTELLAB_PAGE_SIZE` | | `100` | Entities read per request, 1 to 500 |
 | `HC_INTELLAB_FULL_SYNC_PERIOD` | | `P7D` | How often to check every event again (ISO 8601 duration) |

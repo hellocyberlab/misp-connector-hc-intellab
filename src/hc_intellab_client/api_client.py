@@ -52,7 +52,7 @@ class HcIntellabClient:
     ) -> None:
         """Args:
         api_url: The URL shown on the Data API page in HC IntelLab,
-            e.g. `https://kong.hellocyberlab.io/v1/data-api/<api-id>`.
+            e.g. `https://api.hellocyberlab.io/v1/data-api/<api-id>`.
         export_key: The Data API's auth code.
         timeout: Request timeout in seconds.
         session: A requests session to use. Replaced in tests.
@@ -62,7 +62,7 @@ class HcIntellabClient:
         if not base_url.startswith("http") or not api_id:
             raise ValueError(
                 "HC_INTELLAB_API_URL must be the full Data API URL, "
-                "e.g. https://kong.hellocyberlab.io/v1/data-api/<api-id>"
+                "e.g. https://api.hellocyberlab.io/v1/data-api/<api-id>"
             )
 
         self._url = url

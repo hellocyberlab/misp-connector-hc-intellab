@@ -112,6 +112,8 @@ class EventOptions:
     extra_tags: list[str] = field(default_factory=list)
     to_ids: bool = True
     event_info_prefix: str = ""
+    # Base URL of MISP, for links between events in reports
+    misp_url: str = ""
 
 
 def event_uuid(stix_id: str) -> str:
@@ -344,7 +346,7 @@ def _build_event(
     tags.extend(attack_tags)
     tags = list(dict.fromkeys(tags))
 
-    report = _report(entity, uuid_, name, entity_type, collection, notes, related, by_id, names)
+    report = _report(entity, uuid_, name, entity_type, collection, notes, related, by_id, names, options.misp_url)
 
     return EventSpec(
         stix_id=stix_id,
@@ -367,8 +369,13 @@ def _report(
     related: list[str],
     by_id: dict[str, dict[str, Any]],
     names: dict[str, str],
+    misp_url: str = "",
 ) -> ReportSpec | None:
-    """The event report: description, related entities and analyst notes, in Markdown."""
+    """The event report: description, related entities and analyst notes, in Markdown.
+
+    Links are plain `<url>` autolinks: MISP 3 renders those, but shows `[text](url)`
+    links as raw text.
+    """
     description = str(entity.get("description") or "").strip()
     if not description and not notes and not related:
         return None
@@ -380,8 +387,10 @@ def _report(
     if related:
         lines += ["## Related entities", ""]
         known = sorted({t for t in related if t in names}, key=lambda t: names[t].lower())
+        base = misp_url.rstrip("/")
         for target in known:
-            lines.append(f"- [{names[target]}](/events/view/{event_uuid(target)})")
+            link = f"<{base}/events/view/{event_uuid(target)}>" if base else f"event {event_uuid(target)}"
+            lines.append(f"- **{names[target]}**: {link}")
         hidden = len(set(related)) - len(known)
         if hidden:
             lines.append(f"- {hidden} more not shared by this Data API")
@@ -401,7 +410,8 @@ def _report(
                 lines += [content, ""]
             for reference in note.get("external_references", []) or []:
                 if reference.get("url"):
-                    lines += [f"Source: [{reference.get('source_name') or reference['url']}]({reference['url']})", ""]
+                    title = reference.get("source_name")
+                    lines += [f"Source: {title}, <{reference['url']}>" if title else f"Source: <{reference['url']}>", ""]
             techniques = [
                 by_id[ref].get("name") + (f" ({_mitre_id(by_id[ref])})" if _mitre_id(by_id[ref]) else "")
                 for ref in note.get("object_refs", []) or []
