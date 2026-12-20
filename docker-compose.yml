@@ -1,0 +1,23 @@
+services:
+  connector-hc-intellab:
+    image: ghcr.io/hellocyberlab/misp-connector-hc-intellab:latest
+    environment:
+      # HC IntelLab
+      - HC_INTELLAB_API_URL=${HC_INTELLAB_API_URL} # the Data API URL shown in HC IntelLab
+      - HC_INTELLAB_EXPORT_KEY=${HC_INTELLAB_EXPORT_KEY} # the Data API's auth code
+      - HC_INTELLAB_DELETIONS=ignore # optional: ignore, tag or delete
+      # MISP
+      - MISP_URL=${MISP_URL} # e.g. https://misp.example.org
+      - MISP_KEY=${MISP_KEY} # auth key of a MISP user who can create events and tags
+      - MISP_DISTRIBUTION=0 # optional: 0 your organisation only ... 4 sharing group
+      - MISP_TLP_LEVEL=amber # optional
+      - MISP_PUBLISH=false # optional
+      # Connector
+      - CONNECTOR_DURATION_PERIOD=PT1H # optional, time between two syncs
+      - CONNECTOR_LOG_LEVEL=info # optional
+    volumes:
+      - hc-intellab-misp-state:/data
+    restart: always
+
+volumes:
+  hc-intellab-misp-state:

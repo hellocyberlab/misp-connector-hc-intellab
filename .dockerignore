@@ -1,0 +1,7 @@
+tests
+__metadata__
+**/__pycache__
+**/*.pyc
+config.yml
+.env
+state

@@ -1,0 +1,4 @@
+pymisp==3.0.0
+pydantic==2.14.4
+requests~=2.34.0
+PyYAML==6.0.5
